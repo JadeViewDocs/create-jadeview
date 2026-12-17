@@ -1,0 +1,33 @@
+{
+  "name": "create-jadeview",
+  "version": "0.1.0",
+  "description": "Scaffold JadeView desktop apps with Vite and Go, Rust, or Python.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "create-jadeview": "./bin/create-jadeview.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "locks:update": "node scripts/update-locks.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JadeViewDocs/create-jadeview.git"
+  },
+  "homepage": "https://jade.run/",
+  "keywords": [
+    "jadeview",
+    "vite",
+    "scaffolding",
+    "desktop-apps"
+  ]
+}

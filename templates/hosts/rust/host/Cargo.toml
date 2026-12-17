@@ -1,0 +1,11 @@
+[package]
+name = "{{PROJECT}}"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+jadeview = "=0.1.0"
+serde_json = "1"
+url = "2"

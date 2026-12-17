@@ -1,0 +1,29 @@
+import { useState } from "react";
+import { hasDesktopHost, sendEcho } from "./ipc";
+
+export default function Echo() {
+  const [message, setMessage] = useState("Hello, JadeView!");
+  const [result, setResult] = useState(() => hasDesktopHost()
+    ? { status: "idle", text: "" }
+    : { status: "no-host", text: "Browser preview. Open the JadeView desktop window to use IPC." });
+  const [pending, setPending] = useState(false);
+
+  async function submit(event{{REACT_FORM}}) {
+    event.preventDefault();
+    setPending(true);
+    try { setResult(await sendEcho(message)); }
+    finally { setPending(false); }
+  }
+
+  return (
+    <form className="echo-card" onSubmit={submit}>
+      <label htmlFor="echo-message">Message</label>
+      <div className="echo-row">
+        <input id="echo-message" value={message} maxLength={400}
+          onChange={(event) => setMessage(event.target.value)} />
+        <button type="submit" disabled={pending}>{pending ? "Sending…" : "Send echo"}</button>
+      </div>
+      <p role="status" className="result" data-status={result.status}>{result.text}</p>
+    </form>
+  );
+}

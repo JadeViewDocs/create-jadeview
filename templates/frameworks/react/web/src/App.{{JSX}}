@@ -1,0 +1,31 @@
+import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import Echo from "./Echo";
+import pages from "./routes.json";
+
+export default function App() {
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand"><span className="brand-mark" aria-hidden="true" />{{PROJECT}}</div>
+        <nav aria-label="Pages">
+          {pages.map((page) => <NavLink end key={page.path} to={page.path}>{page.label}</NavLink>)}
+        </nav>
+      </aside>
+      <main className="content">
+        <Routes>
+          {pages.map((page) => (
+            <Route key={page.path} path={page.path} element={
+              <section className="page">
+                <span className="kicker">{page.eyebrow}</span>
+                <h1>{page.heading}</h1>
+                <p>{page.body}</p>
+                {page.path === "/" && <Echo />}
+              </section>
+            } />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+host/target/
+host/.venv/
+__pycache__/
+.jadeview/
+*.exe

@@ -1,0 +1,29 @@
+import { jade, JadeViewError } from "jadeview";
+
+export function hasDesktopHost() {
+  try {
+    jade.supports("window.stateEvents");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function sendEcho(message{{STR}}) {
+  try {
+    const reply = await jade.invoke("echo", { message }, { timeout: 5_000 });
+    if (typeof reply === "object" && reply && "ok" in reply && reply.ok === false &&
+        "error" in reply && typeof reply.error === "string") {
+      throw new Error(reply.error);
+    }
+    if (typeof reply !== "object" || !reply || !("message" in reply) || typeof reply.message !== "string") {
+      throw new Error("The desktop host returned an invalid reply.");
+    }
+    return { status: "success", text: reply.message };
+  } catch (error) {
+    if (error instanceof JadeViewError && error.code === "JADEVIEW_RUNTIME_UNAVAILABLE") {
+      return { status: "no-host", text: "Open the JadeView desktop window to use the Echo button." };
+    }
+    return { status: "error", text: error instanceof Error ? error.message : String(error) };
+  }
+}

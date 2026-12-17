@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/",
+    "label": "Echo",
+    "eyebrow": "First steps",
+    "heading": "Talk to your desktop app",
+    "body": "Send a message through JadeView and see the host's reply."
+  },
+  {
+    "path": "/guide",
+    "label": "Guide",
+    "eyebrow": "Development",
+    "heading": "Make it yours",
+    "body": "Edit the web files while Vite is running. Use the desktop window to try native IPC and reload this page to check the hash route."
+  },
+  {
+    "path": "/about",
+    "label": "About",
+    "eyebrow": "Your project",
+    "heading": "Built with JadeView",
+    "body": "A Vite frontend and a native host, with one production build served by the JadeView protocol."
+  }
+]
